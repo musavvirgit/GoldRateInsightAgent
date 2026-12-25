@@ -93,3 +93,24 @@ For Gemini `503 UNAVAILABLE` responses, the application waits 30 seconds and ret
 ## Data note
 
 Rates come from LiveChennai and are reproduced as displayed by that site. The site includes a disclaimer that it does not guarantee rate accuracy or completeness.
+
+## Example session
+
+```text
+PS D:\Musavvir\Learning\School-AI\Assignments\S3\GoldRateInsightAgent> python gold_rate_agent.py
+Gold-rate agent ready. Model: gemini-3.5-flash-lite. Type 'exit' to quit.
+what is gold price today
+LLM interaction count: 1
+2026-12-25 20:16:55,584 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-25 20:16:55,799 INFO LLM called tool : get_today_date with arguments {}
+2026-12-25 20:16:55,802 INFO Tool get_today_date response to LLM: {'today': '2026-12-25'}
+LLM interaction count: 2
+2026-12-25 20:16:59,550 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-25 20:16:59,561 INFO LLM called tool : get_gold_rates with arguments {'limit': 1, 'end_date': '2026-12-25', 'start_date': '2026-12-25'}
+2026-12-25 20:16:59,564 INFO Tool get_gold_rates response to LLM: {'count': 1, 'rows': [{'date': '2026-12-25', 'pure_gold_24k': '12725.00', 'standard_gold_22k': '11665.00'}]}
+LLM interaction count: 3
+2026-12-25 20:17:01,993 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+LLM response: On 2026-12-25, the gold prices in INR per gram are:
+- **24k Pure Gold:** ₹12,725.00 per gram
+- **22k Standard Gold:** ₹11,665.00 per gram
+```
